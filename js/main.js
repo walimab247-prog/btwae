@@ -87,7 +87,7 @@
 
     var prev = section.querySelector('button[aria-label="Previous"]');
     var next = section.querySelector('button[aria-label="Next"]');
-    var progress = section.querySelector('.-left-full');
+    var progress = section.querySelector('[data-carousel-progress]');
 
     function itemStep() {
       var rect = items[0].getBoundingClientRect();
@@ -187,8 +187,7 @@
       var subject = encodeURIComponent('Website enquiry from ' + name.value.trim());
       var bodyText = encodeURIComponent(message.value.trim() + '\n\nFrom: ' + name.value.trim() + ' <' + email.value.trim() + '>');
       window.location.href = 'mailto:support@bitway.ae?subject=' + subject + '&body=' + bodyText;
-      showStatus('Thank you! Your email client should open now. If it does not, please write to support@bitway.ae directly.', 'success');
-      form.reset();
+      showStatus('Your email client should open with the message pre-filled. If it does not, please send your message to support@bitway.ae directly.', 'success');
     });
 
     function showStatus(text, type) {
